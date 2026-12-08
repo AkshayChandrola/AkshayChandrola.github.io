@@ -79,6 +79,21 @@
     }
     .nav-links a:hover, .nav-links a.active { background: var(--ink); color: var(--paper); }
     .nav-tools { display: flex; align-items: center; gap: 8px; }
+    .language-switch {
+      display: inline-flex; align-items: center; gap: 3px;
+      height: 38px; padding: 3px;
+      border: 1px solid var(--line); border-radius: 999px;
+      background: var(--paper);
+    }
+    .lang-button {
+      width: 30px; height: 30px; display: grid; place-items: center;
+      border: 0; border-radius: 50%; background: transparent;
+      padding: 3px; cursor: pointer; opacity: .58;
+      transition: opacity .18s, background .18s;
+    }
+    .lang-button img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+    .lang-button.active { opacity: 1; background: var(--paper-2); box-shadow: inset 0 0 0 1px var(--line); }
+    .lang-button:hover { opacity: 1; }
     .round-link {
       width: 38px; height: 38px; display: grid; place-items: center;
       border: 1px solid var(--ink); border-radius: 50%; text-decoration: none;
@@ -141,20 +156,19 @@
       overflow: hidden;
       border: 1px solid var(--ink);
       border-radius: 180px 180px 8px 8px;
-      background: var(--blue);
-      transform: rotate(2deg);
+      background: var(--paper-2);
+      box-shadow: 12px 12px 0 var(--paper-2), 13px 13px 0 var(--ink);
     }
     .portrait img {
       width: 100%; height: 100%; object-fit: cover; object-position: 52% 20%;
-      mix-blend-mode: multiply;
-      filter: grayscale(1) contrast(1.08);
+      filter: saturate(.92) contrast(1.02);
     }
     .portrait-shape {
       position: absolute; z-index: 2; right: 265px; bottom: 90px;
       width: 145px; height: 145px;
       border: 18px solid var(--lime);
       border-radius: 50%;
-      mix-blend-mode: multiply;
+      opacity: .82;
     }
     .axis-label {
       position: absolute; z-index: 3; right: 18px; top: 60px;
@@ -273,7 +287,7 @@
       display: grid; grid-template-columns: .72fr 1.28fr; gap: 64px;
     }
     .about-card { position: relative; min-height: 620px; border: 1px solid var(--ink); overflow: hidden; }
-    .about-card img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+    .about-card img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.92) contrast(1.02); }
     .about-card::after {
       content: "MAGDEBURG / 52°08'N";
       position: absolute; left: 14px; bottom: 14px;
@@ -397,7 +411,7 @@
       .hero-intro, .hero-actions { margin-left: 0; }
       .hero-actions { flex-wrap: wrap; }
       .hero-visual { min-height: 470px; margin-top: 18px; }
-      .portrait { left: 50%; right: auto; width: 310px; height: 420px; transform: translateX(-50%) rotate(2deg); }
+      .portrait { left: 50%; right: auto; width: 310px; height: 420px; transform: translateX(-50%); }
       .portrait-shape { right: auto; left: 2%; bottom: 62px; }
       .axis-label { right: 8%; }
       .portrait-meta { left: 0; }
@@ -448,12 +462,20 @@
         <span class="brand-name">AKSHAY CHANDROLA</span>
       </a>
       <div class="nav-links" id="navLinks">
-        <a href="#work" class="active">01 / Work</a>
-        <a href="#profile">02 / Profile</a>
-        <a href="#credentials">03 / Credentials</a>
-        <a href="#contact">04 / Contact</a>
+        <a href="#work" class="active" data-i18n="navWork">01 / Work</a>
+        <a href="#profile" data-i18n="navProfile">02 / Profile</a>
+        <a href="#credentials" data-i18n="navCredentials">03 / Credentials</a>
+        <a href="#contact" data-i18n="navContact">04 / Contact</a>
       </div>
       <div class="nav-tools">
+        <div class="language-switch" aria-label="Language selection">
+          <button class="lang-button active" type="button" data-lang="en" aria-label="Switch to English" aria-pressed="true">
+            <img src="images/flag-england.png" alt="English">
+          </button>
+          <button class="lang-button" type="button" data-lang="de" aria-label="Auf Deutsch wechseln" aria-pressed="false">
+            <img src="images/flag-germany.webp" alt="Deutsch">
+          </button>
+        </div>
         <a class="round-link" href="https://www.linkedin.com/in/akshay-chandrola/" target="_blank" rel="noopener" aria-label="LinkedIn">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.8 2a1.8 1.8 0 1 1 0 3.6A1.8 1.8 0 0 1 3.8 2ZM2.2 6.5h3.2V14H2.2V6.5Zm5.1 0h3.1v1h.1c.4-.8 1.5-1.6 3-1.6 3.2 0 3.8 2.1 3.8 4.9V14h-3.2v-3.8c0-.9 0-2.1-1.3-2.1-1.3 0-1.5 1-1.5 2V14H7.3V6.5Z"/></svg>
         </a>
@@ -469,12 +491,12 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy reveal">
-          <div class="kicker">Systems engineer · Magdeburg</div>
-          <h1>I engineer<br><span class="blue">better</span> <span class="outline">systems.</span></h1>
-          <p class="hero-intro"><strong>AKSHAY CHANDROLA</strong> — designing digital twins and material-flow simulations that expose bottlenecks before they become costs.</p>
+          <div class="kicker" data-i18n="kicker">Systems engineer · Magdeburg</div>
+          <h1 data-i18n-html="heroTitle">I engineer<br><span class="blue">better</span> <span class="outline">systems.</span></h1>
+          <p class="hero-intro" data-i18n-html="heroIntro"><strong>AKSHAY CHANDROLA</strong> — designing digital twins and material-flow simulations that expose bottlenecks before they become costs.</p>
           <div class="hero-actions">
-            <a class="button primary" href="#work">Explore work <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.7 11.3a.75.75 0 0 1 0-1.06L9.94 5H6.75a.75.75 0 0 1 0-1.5h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V6.56l-5.24 5.24a.75.75 0 0 1-1.06 0Z"/></svg></a>
-            <a class="button" href="images/Akshay_Chandrola_CV.pdf" target="_blank" rel="noopener">View résumé</a>
+            <a class="button primary" href="#work" data-i18n="exploreWork">Explore work <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.7 11.3a.75.75 0 0 1 0-1.06L9.94 5H6.75a.75.75 0 0 1 0-1.5h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V6.56l-5.24 5.24a.75.75 0 0 1-1.06 0Z"/></svg></a>
+            <a class="button" href="images/Akshay_Chandrola_CV.pdf" target="_blank" rel="noopener" data-i18n="viewResume">View résumé</a>
           </div>
         </div>
         <div class="hero-visual reveal">
@@ -500,14 +522,15 @@
     <section class="section" id="work">
       <div class="container">
         <div class="section-header reveal">
-          <div><span class="section-index">01 / Selected work</span><h2>From model to measurable.</h2></div>
-          <p>Industrial and academic projects focused on throughput, reliability, planning, and decision quality.</p>
+          <div><span class="section-index" data-i18n="workIndex">01 / Selected work</span><h2 data-i18n="workTitle">From model to measurable.</h2></div>
+          <p data-i18n="workIntro">Industrial and academic projects focused on throughput, reliability, planning, and decision quality.</p>
         </div>
         <div class="filter-bar reveal" aria-label="Filter projects">
           <button class="filter active" type="button" data-filter="all" aria-pressed="true">All</button>
           <button class="filter" type="button" data-filter="simulation" aria-pressed="false">Simulation</button>
           <button class="filter" type="button" data-filter="data" aria-pressed="false">Data</button>
           <button class="filter" type="button" data-filter="operations" aria-pressed="false">Operations</button>
+          <button class="filter" type="button" data-filter="software" aria-pressed="false">Software</button>
         </div>
         <div class="project-list" aria-live="polite">
           <a class="project-row reveal" data-category="simulation" href="https://github.com/AkshayChandrola/AkshayChandrola.github.io/tree/main/Projects/Master%20Thesis%20A%20Comparative%20Study%20of%20Python%20Libraries%20for%20Discrete%20Event%20Simulation" target="_blank" rel="noopener">
@@ -522,11 +545,20 @@
           <a class="project-row reveal" data-category="simulation operations" href="https://github.com/AkshayChandrola/AkshayChandrola.github.io/tree/main/Projects/Material_Handling_System" target="_blank" rel="noopener">
             <span class="project-no">04</span><div class="project-title"><h3>Automatic material-handling system</h3><p>MHS design · Reliability</p></div><p class="project-summary">An automated handling concept that reduced manual handling time by 30%.</p><span class="project-arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.7 11.3a.75.75 0 0 1 0-1.06L9.94 5H6.75a.75.75 0 0 1 0-1.5h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V6.56l-5.24 5.24a.75.75 0 0 1-1.06 0Z"/></svg></span>
           </a>
+          <a class="project-row reveal" data-category="simulation operations" href="https://github.com/AkshayChandrola/Shorting_project" target="_blank" rel="noopener">
+            <span class="project-no">05</span><div class="project-title"><h3>Sorting project</h3><p>Tecnomatix · Conveyor simulation</p></div><p class="project-summary">Five conveyor diversion scenarios with equal distribution and two independent product options per item.</p><span class="project-arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.7 11.3a.75.75 0 0 1 0-1.06L9.94 5H6.75a.75.75 0 0 1 0-1.5h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V6.56l-5.24 5.24a.75.75 0 0 1-1.06 0Z"/></svg></span>
+          </a>
+          <a class="project-row reveal" data-category="software" href="https://github.com/AkshayChandrola/Tournament-Tracker" target="_blank" rel="noopener">
+            <span class="project-no">06</span><div class="project-title"><h3>Tournament Tracker</h3><p>C# · WinForms</p></div><p class="project-summary">Tournament administration, team registration, configurable rules, matchup creation, and live score tracking.</p><span class="project-arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.7 11.3a.75.75 0 0 1 0-1.06L9.94 5H6.75a.75.75 0 0 1 0-1.5h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V6.56l-5.24 5.24a.75.75 0 0 1-1.06 0Z"/></svg></span>
+          </a>
+          <article class="project-row reveal" data-category="software">
+            <span class="project-no">07</span><div class="project-title"><h3>C++ project</h3><p>C++ · Coming soon</p></div><p class="project-summary">A new C++ project is currently in development. Repository details will be published soon.</p><span class="project-arrow" aria-label="Coming soon">•••</span>
+          </article>
           <a class="project-row reveal" data-category="data" href="https://github.com/AkshayChandrola/AkshayChandrola.github.io/tree/main/Projects/Power%20BI" target="_blank" rel="noopener">
-            <span class="project-no">05</span><div class="project-title"><h3>Data professional survey dashboard</h3><p>Power BI · Analytics</p></div><p class="project-summary">Interactive analysis of salaries, languages, role choices, and work-life balance.</p><span class="project-arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.7 11.3a.75.75 0 0 1 0-1.06L9.94 5H6.75a.75.75 0 0 1 0-1.5h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V6.56l-5.24 5.24a.75.75 0 0 1-1.06 0Z"/></svg></span>
+            <span class="project-no">08</span><div class="project-title"><h3>Data professional survey dashboard</h3><p>Power BI · Analytics</p></div><p class="project-summary">Interactive analysis of salaries, languages, role choices, and work-life balance.</p><span class="project-arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.7 11.3a.75.75 0 0 1 0-1.06L9.94 5H6.75a.75.75 0 0 1 0-1.5h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V6.56l-5.24 5.24a.75.75 0 0 1-1.06 0Z"/></svg></span>
           </a>
           <a class="project-row reveal" data-category="data" href="https://public.tableau.com/app/profile/akshay.chandrola/viz/Airbnb_Dashboard_17769497932630/Dashboard1" target="_blank" rel="noopener">
-            <span class="project-no">06</span><div class="project-title"><h3>Airbnb market dashboard</h3><p>Tableau · Market analysis</p></div><p class="project-summary">Pricing, location, occupancy, and property insights in an interactive decision view.</p><span class="project-arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.7 11.3a.75.75 0 0 1 0-1.06L9.94 5H6.75a.75.75 0 0 1 0-1.5h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V6.56l-5.24 5.24a.75.75 0 0 1-1.06 0Z"/></svg></span>
+            <span class="project-no">09</span><div class="project-title"><h3>Airbnb market dashboard</h3><p>Tableau · Market analysis</p></div><p class="project-summary">Pricing, location, occupancy, and property insights in an interactive decision view.</p><span class="project-arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.7 11.3a.75.75 0 0 1 0-1.06L9.94 5H6.75a.75.75 0 0 1 0-1.5h5.5a.75.75 0 0 1 .75.75v5.5a.75.75 0 0 1-1.5 0V6.56l-5.24 5.24a.75.75 0 0 1-1.06 0Z"/></svg></span>
           </a>
         </div>
       </div>
@@ -542,8 +574,8 @@
     <section class="section" id="profile">
       <div class="container">
         <div class="section-header reveal">
-          <div><span class="section-index">02 / Profile</span><h2>Engineer. Analyst. Problem solver.</h2></div>
-          <p>A practical mix of manufacturing, systems thinking, research, and digital modeling.</p>
+          <div><span class="section-index" data-i18n="profileIndex">02 / Profile</span><h2 data-i18n="profileTitle">Engineer. Analyst. Problem solver.</h2></div>
+          <p data-i18n="profileIntro">A practical mix of manufacturing, systems thinking, research, and digital modeling.</p>
         </div>
         <div class="about-layout">
           <div class="about-card reveal"><img src="images/profile.jpg" alt="Akshay Chandrola" width="600" height="800" loading="lazy" decoding="async"></div>
@@ -569,8 +601,8 @@
     <section class="section" id="credentials">
       <div class="container">
         <div class="section-header reveal">
-          <div><span class="section-index">03 / Credentials</span><h2>Proof of continuous growth.</h2></div>
-          <p>Selected certifications across systems engineering, operations, programming, and analytics.</p>
+          <div><span class="section-index" data-i18n="credentialsIndex">03 / Credentials</span><h2 data-i18n="credentialsTitle">Proof of continuous growth.</h2></div>
+          <p data-i18n="credentialsIntro">Selected certifications across systems engineering, operations, programming, and analytics.</p>
         </div>
         <div class="cert-grid" id="certGrid">
           <article class="cert-card"><div class="cert-seal">C#</div><div><h3>Foundational C# with Microsoft</h3><p>freeCodeCamp × Microsoft · 2026</p></div></article>
@@ -593,8 +625,8 @@
     <section class="contact-section" id="contact">
       <div class="container contact-grid">
         <div class="reveal">
-          <span class="section-index" style="color:white">04 / Contact</span>
-          <h2>Let’s build <span>what works.</span></h2>
+          <span class="section-index" style="color:white" data-i18n="contactIndex">04 / Contact</span>
+          <h2 data-i18n-html="contactTitle">Let’s build <span>what works.</span></h2>
           <div class="contact-links">
             <a href="mailto:akshay.chandrola@gmail.com">akshay.chandrola@gmail.com</a>
             <a href="https://www.linkedin.com/in/akshay-chandrola/" target="_blank" rel="noopener">LinkedIn</a>
@@ -620,6 +652,71 @@
   </footer>
 
   <script>
+    const translations = {
+      en: {
+        navWork:"01 / Work", navProfile:"02 / Profile", navCredentials:"03 / Credentials", navContact:"04 / Contact",
+        kicker:"Systems engineer · Magdeburg",
+        heroTitle:'I engineer<br><span class="blue">better</span> <span class="outline">systems.</span>',
+        heroIntro:'<strong>AKSHAY CHANDROLA</strong> — designing digital twins and material-flow simulations that expose bottlenecks before they become costs.',
+        exploreWork:'Explore work',
+        viewResume:"View résumé",
+        workIndex:"01 / Selected work", workTitle:"From model to measurable.",
+        workIntro:"Industrial and academic projects focused on throughput, reliability, planning, and decision quality.",
+        profileIndex:"02 / Profile", profileTitle:"Engineer. Analyst. Problem solver.",
+        profileIntro:"A practical mix of manufacturing, systems thinking, research, and digital modeling.",
+        credentialsIndex:"03 / Credentials", credentialsTitle:"Proof of continuous growth.",
+        credentialsIntro:"Selected certifications across systems engineering, operations, programming, and analytics.",
+        contactIndex:"04 / Contact",
+        contactTitle:'Let’s build <span>what works.</span>'
+      },
+      de: {
+        navWork:"01 / Arbeiten", navProfile:"02 / Profil", navCredentials:"03 / Zertifikate", navContact:"04 / Kontakt",
+        kicker:"Systemingenieur · Magdeburg",
+        heroTitle:'Ich entwickle<br><span class="blue">bessere</span> <span class="outline">Systeme.</span>',
+        heroIntro:'<strong>AKSHAY CHANDROLA</strong> — Entwicklung digitaler Zwillinge und materialflussbasierter Simulationen, die Engpässe sichtbar machen, bevor Kosten entstehen.',
+        exploreWork:"Arbeiten ansehen",
+        viewResume:"Lebenslauf",
+        workIndex:"01 / Ausgewählte Arbeiten", workTitle:"Vom Modell zum messbaren Ergebnis.",
+        workIntro:"Industrie- und Forschungsprojekte zu Durchsatz, Zuverlässigkeit, Planung und Entscheidungsqualität.",
+        profileIndex:"02 / Profil", profileTitle:"Ingenieur. Analytiker. Problemlöser.",
+        profileIntro:"Eine praxisnahe Verbindung aus Fertigung, Systemdenken, Forschung und digitaler Modellierung.",
+        credentialsIndex:"03 / Zertifikate", credentialsTitle:"Nachweis kontinuierlicher Weiterbildung.",
+        credentialsIntro:"Ausgewählte Zertifikate in Systemtechnik, Betriebsorganisation, Programmierung und Analytics.",
+        contactIndex:"04 / Kontakt",
+        contactTitle:'Gemeinsam <span>das Richtige entwickeln.</span>'
+      }
+    };
+
+    function setLanguage(language) {
+      const dict = translations[language] || translations.en;
+      document.documentElement.lang = language;
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+        if (dict[key]) element.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(element => {
+        const key = element.dataset.i18nHtml;
+        if (dict[key]) element.innerHTML = dict[key];
+      });
+      document.querySelectorAll(".lang-button").forEach(button => {
+        const active = button.dataset.lang === language;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+      document.querySelector('a[href*="Akshay_Chandrola_CV.pdf"], a[href*="Akshay_Chandrola_Lebenslauf.pdf"]')?.setAttribute(
+        "href",
+        language === "de" ? "images/Akshay_Chandrola_Lebenslauf.pdf" : "images/Akshay_Chandrola_CV.pdf"
+      );
+      try { localStorage.setItem("portfolio-language", language); } catch (_) {}
+    }
+
+    document.querySelectorAll(".lang-button").forEach(button => {
+      button.addEventListener("click", () => setLanguage(button.dataset.lang));
+    });
+    let savedLanguage = "en";
+    try { savedLanguage = localStorage.getItem("portfolio-language") || "en"; } catch (_) {}
+    setLanguage(savedLanguage);
+
     const header = document.getElementById("header");
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
